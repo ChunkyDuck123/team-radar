@@ -3,7 +3,7 @@
   const TEAMS = G.buildTeams(window.TEAMS_RAW);
   const BY_ID = new Map(TEAMS.map(t => [t.id, t]));
   const KEY = "teamradar:v1";
-  const URL_SITE = "https://team-radar.pages.dev/";
+  const URL_SITE = "https://team-radar-6zw.pages.dev/";
   const $ = s => document.querySelector(s);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
