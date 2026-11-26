@@ -106,7 +106,7 @@ window.TEAMS_RAW = [
 ["Atlanta Braves","MLB","NL","NL East",1871,"Atlanta",33.89,-84.47,"#CE1141","#13274F"],
 ["Baltimore Orioles","MLB","AL","AL East",1901,"Baltimore",39.28,-76.62,"#DF4601","#000000"],
 ["Boston Red Sox","MLB","AL","AL East",1901,"Boston",42.35,-71.10,"#BD3039","#0C2340"],
-["Chicago Cubs","MLB","NL","NL Central",1876,"Chicago",41.95,-87.66,"#0E3386","#CC3433"],
+["Chicago Cubs","MLB","NL","NL Central",1871,"Chicago",41.95,-87.66,"#0E3386","#CC3433"],
 ["Chicago White Sox","MLB","AL","AL Central",1901,"Chicago",41.83,-87.63,"#27251F","#C4CED4"],
 ["Cincinnati Reds","MLB","NL","NL Central",1882,"Cincinnati",39.10,-84.51,"#C6011F","#000000"],
 ["Cleveland Guardians","MLB","AL","AL Central",1901,"Cleveland",41.50,-81.69,"#00385D","#E50022"],
