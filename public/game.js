@@ -99,7 +99,7 @@
   function shareText({ label, results, won, url }) {
     const score = won ? `${results.length}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`;
     const lines = results.map(r => [r.league, r.conf, r.div, r.year, r.dist].map(k => EMOJI[k]).join("") + (r.win ? " 🎯" : ""));
-    return `Team Radar ${label} ${score}\n${lines.join("\n")}\n${url}`;
+    return `Fan Radar ${label} ${score}\n${lines.join("\n")}\n${url}`;
   }
 
   // Search by team name, nickname, city or league. Best matches first.

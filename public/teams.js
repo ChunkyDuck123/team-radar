@@ -1,4 +1,4 @@
-// Team Radar data: [name, league, conference, division, first season, home city, lat, lon, color1, color2]
+// Fan Radar data: [name, league, conference, division, first season, home city, lat, lon, color1, color2]
 // "First season" = the franchise's first season in a major pro league (counting the AFL, ABA, WHA,
 // NBL/BAA and 19th-century baseball leagues), wherever the team played then.
 // Coordinates are the home city, not the exact venue.

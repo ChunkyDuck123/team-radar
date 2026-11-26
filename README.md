@@ -1,4 +1,4 @@
-# Team Radar
+# Fan Radar
 
 A free daily sports puzzle: guess the mystery NFL, NBA, NHL or MLB team in 8 tries. Each guess shows league, conference, division, first season and distance, and draws a ring on the radar.
 
