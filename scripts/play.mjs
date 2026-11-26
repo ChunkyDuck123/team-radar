@@ -8,7 +8,7 @@ async function run(name, ctxOpts, guesses, scale) {
   const p = await ctx.newPage();
   p.on("console", m => m.type() === "error" && errs.push(name + ": " + m.text()));
   p.on("pageerror", e => errs.push(name + ": " + e.message));
-  await p.goto(URL); await p.waitForTimeout(800);
+  await p.goto(URL); await p.waitForTimeout(800); console.log(name, await p.evaluate(() => ({ open: document.querySelector("#dlg-help").open, w: innerWidth, vis: getComputedStyle(document.querySelector("#dlg-help")).display })));
   await p.screenshot({ path: `shots/${name}-help.png` });
   await p.click("#dlg-help [data-close]");
   const target = await p.evaluate(() => { const T = Game.buildTeams(TEAMS_RAW); return T[Game.teamIndexForDay(Game.dayNumber(new Date()), T.length)].name; });
