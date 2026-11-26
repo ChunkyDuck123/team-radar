@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Radar: the daily mystery team game</title>
+<meta name="description" content="Guess today's mystery NFL, NBA, NHL or MLB team in 8 tries. Every guess tells you the league, division, first season and how far away the team plays. New team every day.">
+<meta property="og:title" content="Team Radar: guess today's mystery team">
+<meta property="og:description" content="One secret team from the NFL, NBA, NHL and MLB. 8 guesses. Every miss shows how far off you are.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/icons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0A2A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <h1 class="logo" aria-label="Team Radar"><span class="dish" aria-hidden="true"></span>Team<b>Radar</b></h1>
+  <div class="tools">
+    <button class="icon" id="btn-help" type="button" aria-label="How to play">?</button>
+    <button class="icon" id="btn-stats" type="button" aria-label="Your stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="scope-wrap">
+    <div class="scope-meta">
+      <p id="puzzle-name">Daily team</p>
+      <p id="left"><b>8</b> guesses left</p>
+    </div>
+    <div class="scope" id="scope" role="img" aria-label="Map of your guesses"></div>
+  </section>
+
+  <form class="ask" id="ask" autocomplete="off">
+    <label for="q" class="sr">Guess a team</label>
+    <input id="q" type="text" placeholder="Type a team or city" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+    <ul id="sugg" role="listbox" hidden></ul>
+    <button type="submit" class="go">Guess</button>
+  </form>
+  <p class="err" id="err" role="status"></p>
+
+  <section class="board" aria-live="polite">
+    <div class="head" aria-hidden="true"><span>Team</span><span>League</span><span>Conf</span><span>Division</span><span>1st season</span><span>Away</span></div>
+    <ol id="rows"></ol>
+  </section>
+
+  <section class="result" id="result" hidden></section>
+</main>
+
+<footer class="foot">A new mystery team at midnight your time. Team Radar is a fan project and isn't affiliated with the NFL, NBA, NHL, MLB or any team. Watching away from home? <a href="https://away-game.pages.dev/" rel="noopener">Find your team's bar on Away Game</a>.</footer>
+
+<dialog id="dlg-help">
+  <h2>How to play</h2>
+  <p>Find today's mystery team in 8 guesses. It could be any of the 124 teams in the NFL, NBA, NHL or MLB.</p>
+  <p>Each guess shows how it compares:</p>
+  <ul class="legend">
+    <li><i class="t hit"></i>Same as the mystery team</li>
+    <li><i class="t near"></i>Close: first season within 10 years, or home city within 400 miles</li>
+    <li><i class="t miss"></i>No match</li>
+  </ul>
+  <p>The arrow on the first season says whether the mystery team started later ▲ or earlier ▼. The arrow on distance points from your guess toward the mystery team's city.</p>
+  <p>Every miss draws a ring on the radar, sized to its distance from the mystery team. The team plays where the rings cross.</p>
+  <p class="fine">First season counts a franchise's first year in a major pro league, wherever it played then.</p>
+  <button class="go wide" type="button" data-close>Start guessing</button>
+</dialog>
+
+<dialog id="dlg-stats">
+  <h2>Your stats</h2>
+  <div class="nums" id="nums"></div>
+  <h3>Guesses to win</h3>
+  <div class="dist" id="dist"></div>
+  <button class="go wide" type="button" data-close>Close</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/teams.js?v=1"></script>
+<script src="/game.js?v=1"></script>
+<script src="/app.js?v=1"></script>
+</body>
+</html>
