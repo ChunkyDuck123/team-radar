@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Five sports trivia: Fan Radar</title>
+<meta name="description" content="Five free sports trivia questions every day about NFL, NBA, NHL and MLB teams.">
+<meta property="og:title" content="Daily Five: sports trivia">
+<meta property="og:description" content="Five free questions a day about NFL, NBA, NHL and MLB teams.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fanradar.pages.dev/icons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0A2A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body data-game="trivia">
+<header class="bar">
+  <a class="logo" href="/" aria-label="Fan Radar home"><span class="dish" aria-hidden="true"></span>Fan<b>Radar</b></a>
+  <div class="tools">
+    <button class="icon" id="btn-help" type="button" aria-label="How to play">?</button>
+    <button class="icon" id="btn-stats" type="button" aria-label="Your stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></button>
+  </div>
+</header>
+<nav class="games" id="games" aria-label="Games"></nav>
+<main>
+  <section class="intro">
+    <h1 class="gtitle">Daily Five</h1>
+    <p id="left" class="left">Question <b>1</b> of 5</p>
+  </section>
+  <p class="sub" id="puzzle-name">Five quick questions about the teams.</p>
+  <div class="pips" id="pips" aria-hidden="true"></div>
+  <section class="quiz" id="quiz" aria-live="polite"></section>
+  <section class="result" id="result" hidden></section>
+</main>
+<footer class="foot">New puzzles at midnight your time. Fan Radar is a fan project and isn't affiliated with the NFL, NBA, NHL, MLB, any team or any player. Watching away from home? <a href="https://away-game.pages.dev/" rel="noopener">Find your team's bar on Away Game</a>.</footer>
+<dialog id="dlg-help">
+  <h2>How to play</h2>
+  <p>Answer five questions about the 124 NFL, NBA, NHL and MLB teams. Everyone gets the same five each day.</p>
+  <p>Tap an answer to lock it in. You'll see the right answer straight away, then move on to the next one.</p>
+  <p>Get all five for a perfect day and keep your streak going.</p>
+  <p class="fine">First season is the franchise's first year in a major league, counting old rivals like the AFL, ABA and WHA.</p>
+  <button class="go wide" type="button" data-close>Let's play</button>
+</dialog>
+<dialog id="dlg-stats">
+  <h2>Your stats</h2>
+  <div class="nums" id="nums"></div>
+  <h3 id="dist-title">Correct answers</h3>
+  <div class="dist" id="dist"></div>
+  <button class="go wide" type="button" data-close>Close</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/teams.js?v=4"></script>
+<script src="/game.js?v=4"></script>
+<script src="/nav.js?v=4"></script>
+<script src="/ui.js?v=4"></script>
+<script src="/puzzles.js?v=4"></script>
+<script src="/trivia-app.js?v=4"></script>
+</body>
+</html>

@@ -138,3 +138,61 @@ dialog .fine{color:var(--dim);font-size:14px}
   .head{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* game menu */
+.games{max-width:600px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px;border-radius:14px;background:#120F3C;border:1px solid var(--line)}
+.games a{position:relative;display:block;text-align:center;padding:9px 4px;border-radius:10px;color:var(--dim);text-decoration:none;font:800 18px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase}
+.games a:hover{color:var(--ink)}
+.games a[aria-current="page"]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line), 0 0 18px rgba(255,62,165,.18)}
+.games a.done::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--hit);box-shadow:0 0 8px var(--hit)}
+.logo{text-decoration:none;color:var(--ink)}
+#puzzle-name{margin:0}
+.sub#puzzle-name{margin:6px 2px 10px;font:600 16px/1.5 var(--body);color:var(--dim)}
+
+/* shared intro for the new games */
+.intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 2px 2px}
+.gtitle{margin:0;font:900 38px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.left{margin:0;color:var(--dim);font-weight:600;font-size:15px;white-space:nowrap}
+.left b{color:var(--ink);font:800 20px/1 var(--disp)}
+.sub{margin:6px 2px 10px;color:var(--dim)}
+
+/* trivia */
+.pips{display:flex;gap:6px;margin:6px 2px 16px}
+.pips i{flex:1;height:8px;border-radius:4px;background:var(--miss)}
+.pips i.now{background:var(--ice);box-shadow:0 0 10px rgba(111,231,255,.6)}
+.pips i.hit{background:var(--hit)} .pips i.bad{background:var(--brand)}
+.quiz{padding:20px;border-radius:20px;background:linear-gradient(160deg,#1E1862,#130F40);border:1px solid var(--line)}
+.qtext{margin:0 0 16px;font:800 30px/1.08 var(--disp)}
+.opts{display:grid;gap:8px}
+.opt{min-height:56px;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#100D36;font-weight:700;font-size:17px}
+.opt:not([disabled]):hover{border-color:var(--ice)}
+.opt.hit{background:var(--hit);border-color:var(--hit);color:#03251A}
+.opt.bad{background:var(--brand);border-color:var(--brand);color:#1A0420}
+.opt.dim{opacity:.45}
+.opt[disabled]{cursor:default}
+.explain{margin:14px 0 4px;font-weight:600}
+
+/* groups */
+.solved{display:grid;gap:8px;margin-bottom:8px}
+.band{padding:12px 14px;border-radius:14px;text-align:center;color:#120A2A;animation:pop .35s cubic-bezier(.3,.7,.3,1.3)}
+.band b{display:block;font:900 20px/1.1 var(--disp);text-transform:uppercase}
+.band span{font-size:14px;font-weight:600}
+.band.lv0{background:#FFD84D} .band.lv1{background:var(--hit)} .band.lv2{background:var(--ice)} .band.lv3{background:#C69BFF}
+.band.missed{opacity:.75}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gt{position:relative;min-height:78px;padding:10px 6px 8px;border-radius:12px;border:2px solid transparent;background:var(--miss);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.gt b{font:800 16px/1.05 var(--disp)}
+.gt small{color:var(--dim);font-weight:700;font-size:11px}
+.gt .sw{position:absolute;top:0;left:0;right:0;width:auto;height:5px;border-radius:10px 10px 0 0;box-shadow:none;background:linear-gradient(90deg,var(--c1) 50%,var(--c2) 50%)}
+.gt:hover{border-color:#4A42A8}
+.gt.on{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 0 18px rgba(244,241,255,.35)}
+.gt.on small{color:#4A4380}
+.gacts{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+.gacts[hidden]{display:none}
+.gacts .go{height:48px;font-size:20px}
+.gacts .go:disabled{opacity:.4;box-shadow:none;cursor:default}
+.ghost:disabled{opacity:.4;cursor:default}
+@media (max-width:420px){.gt b{font-size:14px}.gt{min-height:72px}.gtitle{font-size:32px}.qtext{font-size:26px}.games a{font-size:16px}}

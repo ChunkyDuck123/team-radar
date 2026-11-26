@@ -20,21 +20,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
-<body>
+<body data-game="team">
 <header class="bar">
-  <h1 class="logo" aria-label="Fan Radar"><span class="dish" aria-hidden="true"></span>Fan<b>Radar</b></h1>
+  <a class="logo" href="/" aria-label="Fan Radar home"><span class="dish" aria-hidden="true"></span>Fan<b>Radar</b></a>
   <div class="tools">
     <button class="icon" id="btn-help" type="button" aria-label="How to play">?</button>
     <button class="icon" id="btn-stats" type="button" aria-label="Your stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></button>
   </div>
 </header>
+<nav class="games" id="games" aria-label="Games"></nav>
 
 <main>
   <section class="scope-wrap">
     <div class="scope-meta">
-      <p id="puzzle-name">Daily team</p>
+      <h1 id="puzzle-name">Mystery Team</h1>
       <p id="left"><b>8</b> guesses left</p>
     </div>
     <div class="scope" id="scope" role="img" aria-label="Map of your guesses"></div>
@@ -83,8 +84,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/teams.js?v=3"></script>
-<script src="/game.js?v=3"></script>
-<script src="/app.js?v=3"></script>
+<script src="/teams.js?v=4"></script>
+<script src="/game.js?v=4"></script>
+<script src="/nav.js?v=4"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>

@@ -1,1 +1,1 @@
-{"name":"team-radar","private":true,"scripts":{"test":"node test/game.test.mjs","icons":"node scripts/icons.mjs"}}
+{"name":"team-radar","private":true,"scripts":{"test":"node test/game.test.mjs && node test/puzzles.test.mjs","icons":"node scripts/icons.mjs","play":"node scripts/play-all.mjs"}}

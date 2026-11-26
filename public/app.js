@@ -12,7 +12,7 @@
     try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.days && s.stats) return s; } catch (e) {}
     return { days: {}, stats: { played: 0, wins: 0, streak: 0, max: 0, dist: Array(G.MAX_GUESSES).fill(0), lastWinDay: null }, seenHelp: false };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} if (window.FanRadarNav) window.FanRadarNav.refresh(); }
   const store = load();
 
   // ---------- current game ----------
@@ -149,7 +149,7 @@
 
   function render(fresh) {
     const n = game.guesses.length;
-    $("#puzzle-name").textContent = game.mode === "daily" ? `Daily team ${game.label}` : "Practice round";
+    $("#puzzle-name").textContent = game.mode === "daily" ? `Mystery Team ${game.label}` : "Practice round";
     const left = G.MAX_GUESSES - n;
     $("#left").innerHTML = game.done ? (game.won ? `Found in <b>${n}</b>` : "Out of guesses") : `<b>${left}</b> guess${left === 1 ? "" : "es"} left`;
     const list = game.guesses.map(id => BY_ID.get(id));

@@ -1,6 +1,6 @@
 // Offline support: cache the game shell, refresh it in the background.
-const CACHE = "teamradar-v3";
-const SHELL = ["/", "/style.css?v=3", "/teams.js?v=3", "/game.js?v=3", "/app.js?v=3", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
+const CACHE = "fanradar-v4";
+const SHELL = ["/", "/style.css?v=4", "/teams.js?v=4", "/game.js?v=4", "/app.js?v=4", "/nav.js?v=4", "/ui.js?v=4", "/puzzles.js?v=4", "/legends.js?v=4", "/legend-app.js?v=4", "/trivia-app.js?v=4", "/groups-app.js?v=4", "/legend/", "/trivia/", "/groups/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

@@ -130,7 +130,17 @@
     return `https://away-game.pages.dev${base}/teams/${t.id}/`;
   }
 
-  const api = { MAX_GUESSES, NEAR_YEARS, NEAR_MILES, slug, buildTeams, nickname, dayNumber, teamIndexForDay, miles, bearing, compare, shareText, search, awayGameUrl };
+    // Pick a deterministic item index for a given day and puzzle "salt", cycling through all n items.
+  function dailyIndex(day, n, salt) {
+    const cycle = Math.floor(day / n), d = ((day % n) + n) % n;
+    return shuffled(n, salt + cycle * 7919)[d];
+  }
+  // Seeded RNG for a given day and puzzle, for games that build a puzzle from the data.
+  const dayRng = (day, salt) => mulberry32(salt * 100003 + day * 7919 + 17);
+  // Shuffle a copy of an array with a seeded rng.
+  function shuffleWith(arr, rnd) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  const api = { mulberry32, shuffled, dailyIndex, dayRng, shuffleWith, MAX_GUESSES, NEAR_YEARS, NEAR_MILES, slug, buildTeams, nickname, dayNumber, teamIndexForDay, miles, bearing, compare, shareText, search, awayGameUrl };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Game = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mystery Legend: Fan Radar</title>
+<meta name="description" content="Guess the retired NFL, NBA, NHL or MLB legend in 8 tries. New player every day.">
+<meta property="og:title" content="Mystery Legend: guess today's retired star">
+<meta property="og:description" content="One retired NFL, NBA, NHL or MLB legend a day. 8 guesses.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fanradar.pages.dev/icons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0A2A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body data-game="legend">
+<header class="bar">
+  <a class="logo" href="/" aria-label="Fan Radar home"><span class="dish" aria-hidden="true"></span>Fan<b>Radar</b></a>
+  <div class="tools">
+    <button class="icon" id="btn-help" type="button" aria-label="How to play">?</button>
+    <button class="icon" id="btn-stats" type="button" aria-label="Your stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></button>
+  </div>
+</header>
+<nav class="games" id="games" aria-label="Games"></nav>
+<main>
+  <section class="intro">
+    <h1 class="gtitle">Mystery Legend</h1>
+    <p id="left" class="left"><b>8</b> guesses left</p>
+  </section>
+  <p class="sub" id="puzzle-name">Find today's retired star.</p>
+  <form class="ask" id="ask" autocomplete="off">
+    <label for="q" class="sr">Guess a player</label>
+    <input id="q" type="text" placeholder="Type a player's name" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+    <ul id="sugg" role="listbox" hidden></ul>
+    <button type="submit" class="go">Guess</button>
+  </form>
+  <p class="err" id="err" role="status"></p>
+  <section class="board" aria-live="polite" hidden>
+    <div class="head" aria-hidden="true"><span>Player</span><span>League</span><span>Position</span><span>Team</span><span>Debut</span><span>Number</span></div>
+    <ol id="rows"></ol>
+  </section>
+  <section class="result" id="result" hidden></section>
+</main>
+<footer class="foot">New puzzles at midnight your time. Fan Radar is a fan project and isn't affiliated with the NFL, NBA, NHL, MLB, any team or any player. Watching away from home? <a href="https://away-game.pages.dev/" rel="noopener">Find your team's bar on Away Game</a>.</footer>
+<dialog id="dlg-help">
+  <h2>How to play</h2>
+  <p>Find today's mystery legend in 8 guesses. It's one of 108 retired stars from the NFL, NBA, NHL and MLB.</p>
+  <ul class="legend">
+    <li><i class="t hit"></i>Same as the mystery player</li>
+    <li><i class="t near"></i>Close: same division for team, debut within 5 years, number within 3</li>
+    <li><i class="t miss"></i>No match</li>
+  </ul>
+  <p>Arrows on debut year and number say whether the mystery player's is higher ▲ or lower ▼.</p>
+  <p class="fine">Team is the one each player is best known for. Debut is the year of their first game in the league.</p>
+  <button class="go wide" type="button" data-close>Let's play</button>
+</dialog>
+<dialog id="dlg-stats">
+  <h2>Your stats</h2>
+  <div class="nums" id="nums"></div>
+  <h3 id="dist-title">Guesses to win</h3>
+  <div class="dist" id="dist"></div>
+  <button class="go wide" type="button" data-close>Close</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/teams.js?v=4"></script>
+<script src="/game.js?v=4"></script>
+<script src="/nav.js?v=4"></script>
+<script src="/ui.js?v=4"></script>
+<script src="/puzzles.js?v=4"></script>
+<script src="/legends.js?v=4"></script>
+<script src="/legend-app.js?v=4"></script>
+</body>
+</html>
